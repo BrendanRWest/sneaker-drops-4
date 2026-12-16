@@ -33,9 +33,12 @@ public class SneakerController {
     @GetMapping("/{id}")
     public Sneaker getById(@PathVariable int id){
         Sneaker sneaker = sneakerService.getById(id);
-        if (sneaker == null){
+        if(id <= 0){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid id: " + id);
+        } else if(sneaker == null){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No sneaker with id: " + id);
         }
+
         return sneaker;
     }
 }
